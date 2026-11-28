@@ -1,0 +1,34 @@
+(function(){
+const P='';
+const cylImgs=['cyl-green.jpg','cyl-black.jpg','cyl-orange.jpg'];
+const cyl=[[1000,6500],[2000,10500],[2500,12500],[3000,14500],[4000,18500],[5000,24500],[6000,28500],[8000,32500],[10000,45500],[16000,67500],[20000,98500],[24000,135000]];
+const L=n=>n.toLocaleString('en-KE');
+const list=[];
+cyl.forEach((c,i)=>list.push({id:'cyl'+c[0],cat:'tanks',sub:'Cylindrical',name:L(c[0])+' Litres Cylindrical Tank',price:c[1],img:P+cylImgs[i%3],desc:'One-piece seamless, food-grade, UV-stabilised polyethylene.'}));
+[[1000,8500],[1500,11500],[2000,18500],[2500,22500],[3000,27500]].forEach(c=>list.push({id:'loft'+c[0],cat:'tanks',sub:'Rectangular Loft',name:L(c[0])+' Litres Rectangular Loft Tank',price:c[1],img:P+'lacrec05-black-2-4.jpg',desc:'Made for narrow roof spaces and attics.'}));
+[[300,3500],[500,6500],[1000,9500],[2000,18500]].forEach(c=>list.push({id:'nest'+c[0],cat:'tanks',sub:'Nestable',name:L(c[0])+' Litres Nestable Tank',price:c[1],img:'nestable.svg',desc:'Flat-bottomed, portable, no extra support needed.'}));
+[[1000,15500],[2000,25500],[2500,32500],[3000,48500],[5000,74500]].forEach(c=>list.push({id:'ug'+c[0],cat:'tanks',sub:'Underground',name:L(c[0])+' Litres Underground Tank',price:c[1],img:P+'underground.jpg',desc:'Ribbed spherical design built for underground installation.'}));
+[[2000,24500],[5000,62500]].forEach(c=>list.push({id:'hz'+c[0],cat:'tanks',sub:'Horizontal',name:L(c[0])+' Litres Horizontal Tank',price:c[1],img:P+'septic-tank-1-scaled-2.jpg',desc:'Horizontal polyethylene tank, root-proof and crack-resistant.'}));
+[[30,3700],[50,4970],[100,6500]].forEach(c=>list.push({id:'hw'+c[0],cat:'sanitation',sub:'Handwashing',name:c[0]+'L Handwashing Container + Basin + 1 m Stand',price:c[1],img:'handwash.svg',desc:'Complete handwashing station with basin and 1 m stand.'}));
+list.push({id:'slab',cat:'sanitation',sub:'Latrine',name:'Pit Latrine Slab',price:10300,img:P+'pitslab-1.jpg',desc:'Durable moulded slab for pit latrines.'});
+list.push({id:'drum',cat:'sanitation',sub:'Drum',name:'50 Litre Roller Drum',price:4300,img:P+'rollerdrum.jpg',desc:'Roll water easily over distance.'});
+[['HDPE Pipe 63mm, PN10, 100m Roll',12500],['HDPE Pipe 90mm, PN16, 100m Roll',28500],['PPR Pipe 20mm, PN16, 4m',450],['PPR Pipe 25mm, PN16, 4m',620],['PVC Pressure Pipe 90mm, PN16, 6m',5500]].forEach((c,i)=>list.push({id:'pipe'+i,cat:'pipes',sub:'Pipes',name:c[0],price:c[1],img:'pipe.svg',desc:'Quality pipe for water supply lines.'}));
+[['20 mm (½")','2,700 – 4,600'],['25 mm (¾")','3,000 – 7,300'],['32 mm (1")','4,100 – 11,500'],['50 mm (1½")','8,000 – 27,500'],['63 mm (2")','12,500 – 44,000'],['75 mm (2½")','18,000 – 62,000'],['90 mm (3")','23,000 – 61,000'],['110 mm (4")','34,000 – 91,000']].forEach((c,i)=>list.push({id:'psz'+i,cat:'pipes',sub:'Pipe sizes',name:'Pipe '+c[0],range:'Ksh '+c[1],img:'pipe.svg',desc:'Approx. price range, confirmed on WhatsApp.'}));
+// Other categories: prices taken from toptank.com (not in your list) - edit freely
+const o=(id,cat,sub,name,price,img)=>list.push({id,cat,sub,name,price,img:P+img,desc:''});
+o('bin1100','bins','Wheeled bins','1,100 Litre Garbage Bin with Wheels',56300,'lacb1n19-grey-2.jpg');
+o('bin240','bins','Wheeled bins','240 Litre Garbage Bin with Wheels',21500,'lacbin18-green-2.jpg');
+o('bin180','bins','Wheeled bins','180 Litre Garbage Bin with Wheels',16500,'lacbin28-yellow-3.jpg');
+o('bin90p','bins','Wheeled bins','90 Litre Bin with Wheels, Handle & Foot Pedal',14250,'lacbin34-red-7.jpg');
+o('bin90r','bins','Dustbins','90 Litre Round Dustbin',7450,'lacbin35-beige-90l-5.jpg');
+o('bin90h','bins','Dustbins','90 Litre Hexagonal Dustbin',7800,'lacbin36-green-6.jpg');
+o('cool60','lifestyle','Cooler boxes','60 Litre TopKool Cooler Box',10900,'lacclbox01-yellow-60l-2.jpg');
+o('cool80','lifestyle','Cooler boxes','80 Litre TopKool Cooler Box',16600,'lacclbox02-blue-80l-2.jpg');
+o('deskm','lifestyle','School','TopDesk School Chair with Desk & Storage (Medium)',7500,'lacdesk01-blue-1.jpg');
+o('deskl','lifestyle','School','TopDesk School Chair with Desk & Storage (Large)',8900,'lacdesk01-blue-2-1.jpg');
+[['plnt21','Rectangular Trough Planter 92cm',5700,'lacplnt21-charcoal-grey-1.jpg'],['pl01','TopPlanter Medium Square 61x56cm',8200,'lacplnts01-charcoalgrey-2.jpg'],['pl04','TopPlanter Large Round 76x76cm',11500,'lacplnts04-charcoalgrey-5.jpg'],['pl05','Rectangular Step Planter 106x36x31cm',5100,'lacplnts05-grey-2.jpg'],['pl06','Small Square V-Shape Planter 30x30x61cm',4000,'lacplnts06-charcoalgrey-1.jpg'],['pl07','Large Square V-Shape Planter 33x33x91cm',6250,'lacplnts07-grey-1.jpg'],['pl08','Large Round Textured Cylinder Planter 37x60cm',4500,'lacplnts08-beige-1.jpg'],['pl09','Tapered Round Planter 45x48cm',4500,'lacplnts09-earthbrown-1.jpg'],['pl10','Medium Tall Angular Planter 61x33cm',5450,'lacplnts10-charcoalgrey-1.jpg'],['pl11','Wide Rectangular Planter Box 77x89cm',19600,'lacplnts11-grey-1.jpg'],['pl19','Round Planter Pot, Matt Finish 46x45cm',4500,'lacplnts19-beige-1.jpg'],['pl20','Rectangular Trough Planter 71cm',4500,'lacplnts20-beige-1.jpg'],['pl22','Round Bowl Planter 30x15cm',1150,'lacplnts22-beige-1.jpg'],['pl23','Round Ribbed Planter 36x37cm',2300,'lacplnts23-beige-1.jpg'],['pl24','Tapered Round Planter, Terracotta',4500,'lacplnts24-earthbrown-1.jpg'],['pl25','Round Beige Planter Pot 50x40cm',4750,'lacplnts25-beige-1.jpg'],['pl26','Large Round Beige Planter Pot 70x40cm',7350,'lacplnts26-beige-1.jpg'],['pl28','Tall Rectangular Planter 75x32cm',8900,'lacplnts28-charcoalgrey-1.jpg']].forEach(p=>o(p[0],'lifestyle','Planters',p[1],p[2],p[3]));
+o('barA','road','Road barriers','Angular Road Barrier',9750,'road-barriers-2-e1621257040513.jpg');
+o('barS','road','Road barriers','Slimline Interlockable Road Barrier',10300,'lacbarrier04-red-1.jpg');
+o('cone','road','Road safety','Road Traffic Triangle / Cone',2300,'road-traffic-cone-1.jpg');
+window.TT_PRODUCTS=list;
+})();
