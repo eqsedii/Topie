@@ -184,3 +184,15 @@ footer nav{display:grid;gap:10px;margin-bottom:22px}footer nav a{color:#dfe5ff}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}.wave{animation:none}.mq{animation:none}}
 .q .ld{height:14px}.chip .ld{height:18px}.tabs .btn .ld{height:18px}.card .btn .ld{height:22px}
+
+/* hero: whole video visible, text below (desktop: side by side) */
+.hero{display:block;min-height:0;background:var(--navy)}
+.hero::before{display:none}
+.hero .vwrap{position:relative;width:100%;aspect-ratio:1/1;max-height:80vh;background:#000;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.hero-in{padding:26px 20px 100px}
+.hero-in .cta .btn{flex:1 1 auto}
+label{display:grid;gap:4px;font-size:.82rem;color:var(--mut);font-weight:500}
+.fnote{font-size:.78rem;color:var(--mut)}
+#co h3{margin-bottom:0}
+@media(min-width:900px){.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:560px}.hero .vwrap{order:2;max-width:560px;margin:30px auto 90px;border-radius:20px}.hero-in{padding:40px 20px 100px max(40px,calc((100vw - 1100px)/2))}}

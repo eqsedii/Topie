@@ -33,7 +33,7 @@
 
 <main id="home">
   <section class="hero">
-    <video autoplay muted loop playsinline preload="auto" poster="assets/images/hero-poster.jpg"><source src="assets/hero.mp4" type="video/mp4"></video>
+    <div class="vwrap"><video autoplay muted loop playsinline preload="auto" poster="assets/images/hero-poster.jpg"><source src="assets/hero.mp4" type="video/mp4"></video></div>
     <canvas id="bubbles"></canvas>
     <div class="hero-in">
       <p class="kicker">Made in Kenya since 2007</p>
@@ -94,10 +94,10 @@
       <div><b>1</b>Choose your products</div><div><b>2</b>Checkout with your details</div><div><b>3</b>Complete the order on WhatsApp</div>
     </div>
     <h3>We Accept</h3>
-    <div class="pay"><span class="mp">M-PESA</span><span>Bank Deposit</span></div>
+    <div class="pay"><span>Pesalink</span><span>Bank Transfer</span><span>Visa</span><span class="mp">Mobile Money</span></div>
     <ul class="deliv">
       <li><b>Free delivery</b> to all major areas and towns.</li>
-      <li><b>2–7 days</b> delivery time.</li>
+      <li><b>24–48 hrs</b> delivery immediately after payment.</li>
       <li><b>8am–5pm, Monday–Saturday</b> door-to-door delivery.</li>
       <li>Outside major towns? Tap Call Us to ask about delivery or your nearest distributor.</li>
     </ul>
@@ -117,10 +117,10 @@
   <section id="faqs" class="why rv">
     <h2>FAQs</h2>
     <div class="acc">
-      <details><summary>How do I order?</summary><p>Add products to your cart, tap Checkout, fill in your details and send the order. It opens WhatsApp with your full order ready to send to us.</p></details>
-      <details><summary>How can I pay?</summary><p>M-PESA or bank deposit. We share the payment details when we confirm your order on WhatsApp.</p></details>
+      <details><summary>How do I order?</summary><p>Add products to your cart, tap Checkout, and give us your colour preference, delivery address with landmarks, preferred delivery date and time, payment method, and whether you need installation or a fixed tap. Then send the order. It opens WhatsApp with your full order ready to send to us.</p></details>
+      <details><summary>How can I pay?</summary><p>Pesalink, bank transfer, Visa or Mobile Money. We share the payment details when we confirm your order on WhatsApp.</p></details>
       <details><summary>How much is delivery?</summary><p>Delivery is free to all major areas and towns.</p></details>
-      <details><summary>How long does delivery take?</summary><p>Products can be delivered within 2–7 days.</p></details>
+      <details><summary>How long does delivery take?</summary><p>Immediately after payment, delivery may take around 24–48 hrs.</p></details>
       <details><summary>Where do you deliver?</summary><p>Door-to-door within major towns, 8am–5pm Monday to Saturday, including Nairobi, Mombasa, Kisumu, Nakuru, Eldoret, Thika, Machakos, Kitengela, Meru, Embu, Kisii and many more. Outside major towns, tap Call Us to ask about delivery or the nearest distributor.</p></details>
       <details><summary>Can I change my order?</summary><p>Yes. You can edit quantities or remove items in your cart before sending, and we confirm every detail with you on WhatsApp.</p></details>
     </div>
@@ -137,7 +137,7 @@
     <h2>Get In Touch</h2>
     <div class="loc"><h3>Nairobi</h3><p>Parkside Towers, Mombasa Road</p></div>
     <div class="loc"><h3>Mombasa</h3><p>Lecol Building, Mbaraki Road</p></div>
-    <p class="mail"><a href="mailto:mail@toptank.com">mail@toptank.com</a></p>
+    <p class="mail"><a href="mailto:mail@toptankcompany.com">mail@toptankcompany.com</a></p>
     <div class="cta"><button class="btn yellow" data-call>Call Us</button><button class="btn wa" data-wa>WhatsApp Us</button></div>
   </section>
 </main>
@@ -159,12 +159,18 @@
   </div>
   <form id="co" hidden>
     <h3>Checkout</h3>
+    <p class="fnote">Your cart gives us the tank size and quantity. Fill in the rest so we can confirm the total cost and delivery schedule.</p>
+    <input name="color" placeholder="Colour preference *" required>
     <input name="name" placeholder="Full name *" required>
     <input name="phone" type="tel" placeholder="Phone number *" required>
-    <input name="town" placeholder="Town / area *" required>
-    <input name="addr" placeholder="Delivery address / landmark *" required>
-    <select name="pay"><option>M-PESA</option><option>Bank deposit</option></select>
+    <input name="email" type="email" placeholder="Email *" required>
+    <textarea name="addr" rows="2" placeholder="Exact delivery address, with nearby landmarks (school, church, mosque…) *" required></textarea>
+    <label>Preferred delivery date &amp; time *<input name="when" type="datetime-local" required></label>
+    <label>Payment method<select name="pay"><option>Pesalink</option><option>Bank transfer</option><option>Visa</option><option>Mobile Money</option></select></label>
+    <label>Do you need installation?<select name="inst"><option>No</option><option>Yes</option></select></label>
+    <label>Do you want a fixed tap?<select name="tap"><option>No</option><option>Yes</option></select></label>
     <textarea name="note" rows="2" placeholder="Message (optional)"></textarea>
+    <small class="fnote">Once we receive these details, we'll confirm the total cost and delivery schedule. Immediately after payment, delivery may take around 24–48hrs.</small>
     <button class="btn wa full" type="submit">Order on WhatsApp</button>
     <button class="btn ghost-dark full" type="button" data-act="back">Back to cart</button>
   </form>

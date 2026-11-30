@@ -39,7 +39,7 @@ function closeAll(){['#drawer','#cart'].forEach(function(i){$(i).classList.remov
 $('#scrim').addEventListener('click',closeAll);
 
 /* shop */
-var CHIPS=[['All',function(){return true}],['Cylindrical',function(p){return p.sub==='Cylindrical'}],['Loft',function(p){return p.sub==='Rectangular Loft'}],['Nestable',function(p){return p.sub==='Nestable'}],['Underground',function(p){return p.sub==='Underground'}],['Horizontal',function(p){return p.sub==='Horizontal'}],['Sanitation',function(p){return p.cat==='sanitation'}],['Pipes',function(p){return p.cat==='pipes'}],['Bins',function(p){return p.cat==='bins'}],['Lifestyle',function(p){return p.cat==='lifestyle'}],['Road Safety',function(p){return p.cat==='road'}]];
+var CHIPS=[['All',function(){return true}],['Cylindrical',function(p){return p.sub==='Cylindrical'}],['Loft',function(p){return p.sub==='Rectangular Loft'}],['Nestable',function(p){return p.sub==='Nestable'}],['Underground',function(p){return p.sub==='Underground'}],['Horizontal',function(p){return p.sub==='Horizontal'}],['Hopper',function(p){return p.sub==='Conical Hopper'}],['Sanitation',function(p){return p.cat==='sanitation'}],['Pipes',function(p){return p.cat==='pipes'}],['Bins',function(p){return p.cat==='bins'}],['Lifestyle',function(p){return p.cat==='lifestyle'}],['Road Safety',function(p){return p.cat==='road'}]];
 var cur=0,query='';
 $('#chips').innerHTML=CHIPS.map(function(c,i){return '<button class="chip'+(i?'':' on')+'" data-chip="'+i+'" data-quick>'+c[0]+'</button>'}).join('');
 function render(){
@@ -50,7 +50,7 @@ function render(){
   $('#none').hidden=!!list.length;
 }
 function setChip(i){cur=i;$$('.chip').forEach(function(c,k){c.classList.toggle('on',k===i)});render()}
-var FILT={tanks:1,sanitation:6,pipes:7,bins:8,lifestyle:9,road:10};
+var FILT={tanks:1,sanitation:7,pipes:8,bins:9,lifestyle:10,road:11};
 $('#q').addEventListener('input',function(e){query=e.target.value;render()});
 
 /* cart */
@@ -104,8 +104,8 @@ function formSubmit(form,build){
   });
 }
 formSubmit($('#co'),function(f){
-  var lines=cart.map(function(c,i){var p=byId[c.id];return (i+1)+'. '+p.name+' x'+c.qty+' – '+(p.price?money(p.price*c.qty):p.range+' (to confirm)')});
-  var msg='*NEW TOPTANK ORDER*\n\n'+lines.join('\n')+'\n\n*Total:* '+money(totalNum())+(cart.some(function(c){return !byId[c.id].price})?' + price-range items to be confirmed':'')+'\n\n*Name:* '+f.get('name')+'\n*Phone:* '+f.get('phone')+'\n*Town:* '+f.get('town')+'\n*Address:* '+f.get('addr')+'\n*Payment:* '+f.get('pay')+(f.get('note')?'\n*Note:* '+f.get('note'):'');
+  var lines=cart.map(function(c,i){var p=byId[c.id];return (i+1)+'. '+p.name+' | Qty: '+c.qty+' | '+(p.price?money(p.price*c.qty):p.range+' (to confirm)')});
+  var msg='*NEW TOPTANK ORDER*\n\n*Product Details*\n'+lines.join('\n')+'\n*Colour:* '+f.get('color')+'\n*Total:* '+money(totalNum())+(cart.some(function(c){return !byId[c.id].price})?' + price-range items to be confirmed':'')+'\n\n*Delivery Details*\n*Full name:* '+f.get('name')+'\n*Phone:* '+f.get('phone')+'\n*Email:* '+f.get('email')+'\n*Address & landmarks:* '+f.get('addr')+'\n*Preferred delivery:* '+String(f.get('when')).replace('T',' ')+'\n*Payment method:* '+f.get('pay')+'\n*Installation:* '+f.get('inst')+'\n*Fixed tap:* '+f.get('tap')+(f.get('note')?'\n*Note:* '+f.get('note'):'');
   wa(msg);cart=[];renderCart();closeAll();toast('Order ready – send it on WhatsApp');$('#co').reset();
 });
 formSubmit($('#cform'),function(f){
