@@ -1,17 +1,19 @@
 (function(){
 const P='assets/products/';
 const cylImgs=['cyl-green.jpg','cyl-black.jpg','cyl-orange.jpg'];
-const cyl=[[1000,6500],[2000,10500],[2500,12500],[3000,14500],[4000,18500],[5000,24500],[6000,28500],[8000,32500],[10000,45500],[16000,67500],[20000,98500],[24000,135000]];
+const cyl=[[500,4500],[1000,6500],[1500,8500],[2000,10500],[2300,11500],[2500,12500],[3000,14500],[3500,16500],[4000,18500],[5000,24500],[6000,28500],[8000,32500],[10000,45500],[12000,52500],[15000,62500],[16000,67500],[20000,98500],[24000,135000]];
+const colOf=n=>n<1000?'Blue':n<=2000?'Green':n<=3500?'Orange':n<=8000?'Blue':'Black';
+const imgOf={Blue:'tank-blue.jpg',Green:'tank-green.jpg',Orange:'tank-orange.jpg',Black:'tank-black.jpg'};
 const L=n=>n.toLocaleString('en-KE');
 const list=[];
-cyl.forEach((c,i)=>list.push({id:'cyl'+c[0],cat:'tanks',sub:'Cylindrical',name:L(c[0])+' Litres Cylindrical Tank',price:c[1],img:P+cylImgs[i%3],desc:'One-piece seamless, food-grade, UV-stabilised polyethylene.'}));
+cyl.forEach((c,i)=>list.push({id:'cyl'+c[0],cat:'tanks',sub:'Cylindrical',name:L(c[0])+' Litres Cylindrical Tank ('+colOf(c[0])+')',price:c[1],img:P+(c[0]==500?'tank-blue-500.jpg':imgOf[colOf(c[0])]),desc:'One-piece seamless, food-grade, UV-stabilised polyethylene.'}));
 [[1000,8500],[1500,11500],[2000,18500],[2500,22500],[3000,27500]].forEach(c=>list.push({id:'loft'+c[0],cat:'tanks',sub:'Rectangular Loft',name:L(c[0])+' Litres Rectangular Loft Tank',price:c[1],img:P+'lacrec05-black-2-4.jpg',desc:'Made for narrow roof spaces and attics.'}));
 [[300,3500],[500,6500],[1000,9500],[2000,18500]].forEach(c=>list.push({id:'nest'+c[0],cat:'tanks',sub:'Nestable',name:L(c[0])+' Litres Nestable Tank',price:c[1],img:P+'nestable-tank.jpg',desc:'Flat-bottomed, portable, no extra support needed.'}));
-[[1000,15500],[2000,25500],[2500,32500],[3000,48500],[5000,74500]].forEach(c=>list.push({id:'ug'+c[0],cat:'tanks',sub:'Underground',name:L(c[0])+' Litres Underground Tank',price:c[1],img:P+'underground.jpg',desc:'Ribbed spherical design built for underground installation.'}));
+[[1000,15500],[2000,25500],[2500,32500],[3000,48500],[5000,74500]].forEach(c=>list.push({id:'ug'+c[0],cat:'tanks',sub:'Underground',name:L(c[0])+' Litres Underground Tank',price:c[1],img:P+'underground-tank.jpg',desc:'Ribbed spherical design built for underground installation.'}));
 [[2000,24500],[5000,62500]].forEach(c=>list.push({id:'hz'+c[0],cat:'tanks',sub:'Horizontal',name:L(c[0])+' Litres Horizontal Tank',price:c[1],img:P+'septic-tank-1-scaled-2.jpg',desc:'Horizontal polyethylene tank, root-proof and crack-resistant.'}));
-[[30,3700],[50,4970],[100,6500]].forEach(c=>list.push({id:'hw'+c[0],cat:'sanitation',sub:'Handwashing',name:c[0]+'L Handwashing Container + Basin + 1 m Stand',price:c[1],img:'assets/images/handwash.svg',desc:'Complete handwashing station with basin and 1 m stand.'}));
-[['HDPE Pipe 63mm, PN10, 100m Roll',12500],['HDPE Pipe 90mm, PN16, 100m Roll',28500],['PPR Pipe 20mm, PN16, 4m',450],['PPR Pipe 25mm, PN16, 4m',620],['PVC Pressure Pipe 90mm, PN16, 6m',5500]].forEach((c,i)=>list.push({id:'pipe'+i,cat:'pipes',sub:'Pipes',name:c[0],price:c[1],img:c[0].indexOf('HDPE')==0?P+'hdpe-pipe.jpg':c[0].indexOf('PPR')==0?P+'ppr-pipe.jpg':'assets/images/pipe.svg',desc:'Quality pipe for water supply lines.'}));
-[['20 mm (½")','2,700 – 4,600'],['25 mm (¾")','3,000 – 7,300'],['32 mm (1")','4,100 – 11,500'],['50 mm (1½")','8,000 – 27,500'],['63 mm (2")','12,500 – 44,000'],['75 mm (2½")','18,000 – 62,000'],['90 mm (3")','23,000 – 61,000'],['110 mm (4")','34,000 – 91,000']].forEach((c,i)=>list.push({id:'psz'+i,cat:'pipes',sub:'Pipe sizes',name:'Pipe '+c[0],range:'Ksh '+c[1],img:'assets/images/pipe.svg',desc:'Approx. price range, confirmed on WhatsApp.'}));
+[[30,3700],[50,4970],[100,6500]].forEach(c=>list.push({id:'hw'+c[0],cat:'sanitation',sub:'Handwashing',name:c[0]+'L Handwashing Container + Basin + 1 m Stand',price:c[1],img:P+'handwash-container.jpg',desc:'Complete handwashing station with basin and 1 m stand.'}));
+[['HDPE Pipe 63mm, PN10, 100m Roll',12500],['HDPE Pipe 90mm, PN16, 100m Roll',28500],['PPR Pipe 20mm, PN16, 4m',450],['PPR Pipe 25mm, PN16, 4m',620],['PVC Pressure Pipe 90mm, PN16, 6m',5500]].forEach((c,i)=>list.push({id:'pipe'+i,cat:'pipes',sub:'Pipes',name:c[0],price:c[1],img:c[0].indexOf('HDPE')==0?P+'hdpe-pipe.jpg':c[0].indexOf('PPR')==0?P+'ppr-pipe.jpg':P+'pvc-pipe.jpg',desc:'Quality pipe for water supply lines.'}));
+[['20 mm (½")','2,700 – 4,600'],['25 mm (¾")','3,000 – 7,300'],['32 mm (1")','4,100 – 11,500'],['50 mm (1½")','8,000 – 27,500'],['63 mm (2")','12,500 – 44,000'],['75 mm (2½")','18,000 – 62,000'],['90 mm (3")','23,000 – 61,000'],['110 mm (4")','34,000 – 91,000']].forEach((c,i)=>list.push({id:'psz'+i,cat:'pipes',sub:'Pipe sizes',name:'Pipe '+c[0],range:'Ksh '+c[1],img:P+'pipe-sizes.jpg',desc:'Approx. price range, confirmed on WhatsApp.'}));
 // Hopper tanks
 [[3000,25500],[5000,45500]].forEach(c=>list.push({id:'hop'+c[0],cat:'tanks',sub:'Conical Hopper',name:L(c[0])+' Litres Conical Hopper Tank',price:c[1],img:P+'hopper-tank.jpg',desc:'Conical-bottom tank for full drainage.'}));
 const I='assets/images/';
